@@ -3048,6 +3048,84 @@ body[data-bg="starry"] #petScreen .hub-note{
 #learnScreen .hub-card,#exploreScreen .hub-card,#collectScreen .hub-card{
   text-shadow:0 1px 3px rgba(46,16,84,.32)}
 #exploreShop,#exploreArt{text-shadow:0 1px 4px rgba(46,16,84,.48)}
+
+/* ===== v4.3.23 iPad 橫向版面 =====
+   實機回報：iPad 橫向（1180×820／1024×768）首頁只佔中間
+   640px 窄欄、左右大片空白；學習／探索／收藏卡片欄 760px
+   且高度變矮後最後一排被固定底部導覽壓住。直向原本 OK，
+   所以只在「橫向＋寬≥900＋高≥600」（平板橫向，排除手機
+   橫向矮螢幕）套用：內容欄放寬到約 1080px、卡片改三欄
+   並壓低卡高讓整頁一屏看完、捲動尾端預留加大到 132px
+   （滑到底最後一排完整露在導覽上方）；首頁改左右分欄
+   （左主圖、右開始玩／三牌／任務／寶箱），標題放大置頂。
+   存檔與玩法完全不動。 */
+@media (orientation:landscape) and (min-width:900px) and (min-height:600px){
+  .screen{max-width:1240px}
+  #bottomNav{width:min(720px,calc(100vw - 24px))}
+  #bottomNav button{font-size:16px;padding:8px 2px 7px}
+  #bottomNav button .nav-ic{font-size:25px}
+  /* 首頁：標題置頂，左主圖、右操作欄，寬度用滿 */
+  #homeScreen .hero-col{display:grid;width:min(1120px,100%);
+    grid-template-columns:minmax(0,1.22fr) minmax(340px,.88fr);
+    grid-template-areas:"title title" "hero gap1" "hero start"
+      "hero status" "hero save" "hero mission" "hero chest" "hero gap2";
+    grid-template-rows:auto 1fr auto auto auto auto auto 1fr;
+    column-gap:28px;row-gap:12px;align-content:center;align-items:center}
+  #homeScreen h1{grid-area:title;justify-self:center;font-size:76px}
+  #homeScreen .hero-blocks{grid-area:hero;width:100%;align-self:center}
+  #homeScreen .start-btn{grid-area:start;width:100%;padding:18px 20px 16px}
+  #homeScreen .start-btn .big{font-size:42px}
+  #homeScreen .start-btn .sub{font-size:18px}
+  #homeScreen .status-row{grid-area:status;width:100%}
+  #homeScreen .save-access-btn{grid-area:save;width:100%}
+  #homeScreen .mission-strip{grid-area:mission;width:100%}
+  #homeScreen .chest-row{grid-area:chest;width:100%}
+  /* 分層頁：欄寬 760→1080，卡片三欄、卡高壓低，一屏看完 */
+  .hub-scroll,.mini-wrap{width:min(1080px,100%)}
+  .hub-scroll{padding-bottom:132px}
+  .hub-title{font-size:38px}
+  .hub-note{font-size:17px;margin-bottom:12px}
+  .hub-grid,.pet-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .hub-card{min-height:98px;padding:12px 16px 11px}
+  .hub-wide{min-height:98px}
+  #learnScreen .hc-ic,#exploreScreen .hc-ic,#collectScreen .hc-ic{
+    width:44px;height:44px;border-radius:15px;font-size:28px;margin-bottom:5px}
+  .panel-card{padding:13px 16px;margin-top:11px}
+  /* 學習／探索全寬卡在三欄下改佔一欄：學習六張排兩列、
+     探索十張排四列，1024×768 也一屏看完不被導覽壓住 */
+  #learnScreen .hub-wide,#exploreScreen .hub-wide{grid-column:auto}
+  /* 收藏頁兩張全寬卡改並排一列，下方區塊跟著放寬 */
+  #collectScreen .hub-grid{grid-template-columns:1fr 1fr}
+  #collectScreen .hub-wide{grid-column:auto}
+  #backupText{min-height:54px}
+  /* 商店五欄、圖鑑格放大、咕芽圖鑑八欄 */
+  .shop-grid{grid-template-columns:repeat(5,1fr)}
+  .guya-dex-grid{grid-template-columns:repeat(8,1fr)}
+  .pet-stage{min-height:320px}
+  /* 分層頁頂欄與內容欄同寬 */
+  #petScreen .game-top,#dreamScreen .game-top,#statsScreen .game-top,
+  #guyaScreen .game-top,#parentScreen .game-top,#miniScreen .game-top,
+  #bossBattleScreen .game-top,#sciPlayScreen .game-top,#artScreen .game-top,
+  #storyPlayScreen .game-top,#musicPlayScreen .game-top{
+    width:min(1080px,100%)}
+  /* 夢想房間：舞台依可用高度放大，分類列／面板與舞台同寬對齊 */
+  .dr-scroll{--drw:min(980px,100%,calc((100dvh - 232px)*4/3));
+    padding-bottom:132px}
+  .dr-stage{width:var(--drw)}
+  .dr-catbar{width:var(--drw)}
+  .dr-panel{width:var(--drw)}
+  .dr-cat-grid{grid-template-columns:repeat(8,1fr)}
+  /* 玩具箱抽屜放寬，格子自動多欄 */
+  .toy-panel{width:min(980px,100%)}
+  /* 結算頁放寬對齊 */
+  #resultScreen img{width:min(880px,100%);height:min(20dvh,180px)}
+  #resultScreen .result-stats,#resultScreen .gift-wrap,
+  #resultScreen .result-btns{width:min(880px,100%)}
+  #resultScreen .toy-banner{max-width:min(880px,100%)}
+  /* 首次選年級面板放寬、年級改三欄 */
+  .grade-pick-panel{width:min(760px,100%)}
+  .grade-pick-grid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
@@ -24810,7 +24888,7 @@ document.addEventListener("visibilitychange",function(){
    （不重載），目前進度較多才寫入，空的新鮮狀態絕不覆寫
    舊進度；(3) 鏡像備份不被空狀態覆寫，開機還原也改比分數。
    既有進度不重置、不影響。 */
-var APP_VERSION="v4.3.22";
+var APP_VERSION="v4.3.23";
 function esc32(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;")
   .replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function nowTimeStr(){var d=new Date();
